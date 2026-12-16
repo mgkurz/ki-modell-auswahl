@@ -559,7 +559,7 @@ a:focus-visible {
 
 // Stand der Modellliste. Steht automatisch im Fußzeilen-Hinweis und im
 // Overlay "Nutzungsbedingungen".
-const STAND = 'Mitte September 2026';
+const STAND = 'Dezember 2026';
 
 // Die Modelle in ihrer Anzeigereihenfolge: nach Anbieter und Stärke
 // sortiert, neue Modelle zuoberst.
@@ -569,45 +569,60 @@ const STAND = 'Mitte September 2026';
 //   badge         optional, zum Beispiel 'NEU'
 //   blatt         optional, true für das Blatt-Symbol sparsamer Modelle
 const modelle = [
-  { id: 'gpt-5-6-luna',  name: 'GPT-5.6-luna',          beschreibung: 'kosteneffizienter Allrounder', badge: 'NEU' },
-  { id: 'claude-sonnet', name: 'Claude Sonnet 4.6',     beschreibung: 'Schnelles, präzises LLM mit gutem Sprachverständnis.' },
-  { id: 'gemini-lite',   name: 'Gemini 3.1 Lite',       beschreibung: 'Performantes Modell für alltägliche Aufgaben' },
-  { id: 'gpt-5-5',       name: 'GPT-5.5',               beschreibung: 'Teures, leistungsfähiges Modell für komplexe Aufgaben' },
-  { id: 'gpt-5-nano',    name: 'GPT-5 nano',            beschreibung: 'Sehr schnell und günstig', blatt: true },
-  { id: 'mistral-nemo',  name: 'Mistral Nemo Instruct', beschreibung: 'multilingual, Open Source und effizient' },
-  { id: 'llama-70b',     name: 'Llama-3.3-70B',         beschreibung: 'Ein leistungsstarkes, aktuelles Modell von Meta.' },
-  { id: 'llama-8b',      name: 'Llama-3.1-8B',          beschreibung: 'Effizient für leichtere Aufgaben.' }
+  { id: 'claude-sonnet-5-5',     name: 'Claude Sonnet 5.5',     beschreibung: 'Starkes LLM mit gutem Sprachverständnis.', badge: 'NEU' },
+  { id: 'gemini-3-5-flash-lite', name: 'Gemini 3.5 Flash Lite', beschreibung: 'schneller kosteneffizienter Allrounder', badge: 'NEU' },
+  { id: 'claude-sonnet-4-6',     name: 'Claude Sonnet 4.6',     beschreibung: 'Schnelles, präzises LLM mit gutem Sprachverständnis.' },
+  { id: 'gemini-3-1-lite',       name: 'Gemini 3.1 Lite',       beschreibung: 'Performantes Modell für alltägliche Aufgaben' },
+  { id: 'gpt-5-5',               name: 'GPT-5.5',               beschreibung: 'Teures, leistungsfähiges Modell für komplexe Aufgaben' },
+  { id: 'gpt-5-6-luna',          name: 'GPT-5.6-luna',          beschreibung: 'kosteneffizienter Allrounder' },
+  { id: 'gpt-5-nano',            name: 'GPT-5 nano',            beschreibung: 'Sehr schnell und günstig', blatt: true },
+  { id: 'llama-70b',             name: 'Llama-3.3-70B',         beschreibung: 'Ein leistungsstarkes, aktuelles Modell von Meta.' }
 ];
 
 /*
   Zuordnung der Modelle zu den fünf Unterrichtsszenarien.
   Die Kürzel müssen zu den ids im modelle-Array oben passen.
 
-  Zu "logik": Die Auswahl folgt der Einstufung des Anbieters. Die AIS.chat-FAQ
-  (https://ais-chat.schule/faq/, zuletzt abgerufen am 14.09.2026) nennt wörtlich:
-  "Ja, AIS.chat bietet mit Gemini 3.1. Lite, GPT-5.5., GPT-5 und GPT-5 mini
-  vier Reasoning-Modelle an." GPT-5 und GPT-5 mini sind seit Mitte September
-  2026 nicht mehr verfügbar, übrig bleiben GPT-5.5 und Gemini 3.1 Lite.
-  Claude Sonnet 4.6 zählt die FWU dort bewusst nicht dazu, deshalb steht es
-  hier nicht, obwohl es sprachlich stark ist. GPT-5.6-luna ist in der FAQ noch
-  nicht erwähnt; ob es als Reasoning-Modell gilt, ist offen. Technisch kann es
-  Reasoning, OpenAI ordnet es aber der Nano-Stufe zu, und GPT-5 nano hat die
-  FWU nicht zu den Reasoning-Modellen gezählt. Die Einstufung hängt also davon
-  ab, wie die FWU das Modell in AIS.chat betreibt. Klärung mit der FWU steht
-  aus, danach die Zuordnung nachziehen.
+  Grundlage: Seit Dezember 2026 zeigt die Übersicht "KI-Modelle" in AIS.chat
+  je Modell eine Reasoning-Stufe und einen Kostenfaktor (erfasst am
+  16.12.2026). Die Zuordnung stützt sich darauf und auf die Beschreibungen.
 
-  Zu "sprachen" und "dialog": GPT-5 ist weggefallen. In "sprachen" rückt
-  GPT-5.5 als stärkstes verbliebenes OpenAI-Modell nach, in "dialog" stand es
-  schon. GPT-5.6-luna übernimmt in "schnell" und "allround" den Platz von
-  GPT-5 mini, dessen Beschreibung ("kosteneffizient", "Allrounder") es fast
-  wortgleich fortführt.
+    Modell                 Reasoning  Kosten
+    Claude Sonnet 5.5      Mittel     8.5x
+    Gemini 3.5 Flash Lite  ohne       1.2x
+    Claude Sonnet 4.6      ohne       13.4x
+    Gemini 3.1 Lite        ohne       1.2x
+    GPT-5.5                Mittel     25.9x
+    GPT-5.6-luna           Niedrig    1x (in AIS.chat als Standard markiert)
+    GPT-5 nano             Minimal    0.3x
+    Llama-3.3-70B          ohne       2x
+
+  Zu "logik": Modelle mit Reasoning ab Stufe Niedrig. GPT-5 nano hat Minimal
+  und bleibt draußen, weil das Szenario umfangreiche Aufgaben meint. Die
+  AIS.chat-FAQ (https://ais-chat.schule/faq/, abgerufen am 16.12.2026) nennt
+  abweichend Gemini 3.1 Lite, GPT-5.5 und GPT-5.6-luna. Wo FAQ und App sich
+  widersprechen, gilt die App, weil sie den Betrieb zeigt. Die Einstufung ist
+  eine Betriebsentscheidung der FWU und wird nicht aus Herstellerangaben
+  abgeleitet.
+
+  Zu "dialog" und "sprachen": Claude Sonnet 5.5 statt Claude Sonnet 4.6. Es
+  kostet weniger (8.5x gegen 13.4x), ist laut Beschreibung das stärkere Modell
+  und hat Reasoning. Claude Sonnet 4.6 steht deshalb derzeit in keinem
+  Szenario, bleibt aber in der Anzeige. Mistral Nemo Instruct
+  ("multilingual") ist weggefallen.
+
+  Zu "schnell": die vier günstigsten Modelle (0.3x bis 1.2x).
+
+  Zu "allround": Modelle bis 2x. GPT-5.6-luna ist in AIS.chat als Standard
+  markiert. Claude Sonnet 5.5 und GPT-5.5 bleiben den anspruchsvollen
+  Aufgaben vorbehalten.
 */
 const recommendations = {
-  dialog:   ['claude-sonnet', 'gpt-5-5', 'llama-70b'],
-  schnell:  ['gpt-5-6-luna', 'gpt-5-nano', 'llama-8b', 'mistral-nemo', 'gemini-lite'],
-  sprachen: ['claude-sonnet', 'gpt-5-5', 'mistral-nemo'],
-  logik:    ['gpt-5-5', 'gemini-lite'],
-  allround: ['gpt-5-6-luna', 'claude-sonnet', 'gemini-lite', 'llama-70b']
+  dialog:   ['claude-sonnet-5-5', 'gpt-5-5', 'llama-70b'],
+  schnell:  ['gpt-5-nano', 'gpt-5-6-luna', 'gemini-3-5-flash-lite', 'gemini-3-1-lite'],
+  sprachen: ['claude-sonnet-5-5', 'gpt-5-5'],
+  logik:    ['gpt-5-5', 'claude-sonnet-5-5', 'gpt-5-6-luna'],
+  allround: ['gpt-5-6-luna', 'gemini-3-5-flash-lite', 'gemini-3-1-lite', 'llama-70b']
 };
 
 /* ===================== Ab hier nur noch Technik ===================== */

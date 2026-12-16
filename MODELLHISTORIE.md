@@ -14,7 +14,74 @@ Screenshots mit unterschiedlich aktivem Modell.
 
 ---
 
-## Mitte September 2026 (aktuell), erfasst am 14.09.2026
+## Dezember 2026 (aktuell), erfasst am 16.12.2026
+
+Acht Modelle.
+
+| Modell | Beschreibung in AIS.chat | Kennzeichnung |
+|---|---|---|
+| Claude Sonnet 5.5 | Starkes LLM mit gutem Sprachverständnis. | NEU |
+| Gemini 3.5 Flash Lite | schneller kosteneffizienter Allrounder | NEU |
+| Claude Sonnet 4.6 | Schnelles, präzises LLM mit gutem Sprachverständnis. | |
+| Gemini 3.1 Lite | Performantes Modell für alltägliche Aufgaben | |
+| GPT-5.5 | Teures, leistungsfähiges Modell für komplexe Aufgaben | |
+| GPT-5.6-luna | kosteneffizienter Allrounder | |
+| GPT-5 nano | Sehr schnell und günstig | 🌱 |
+| Llama-3.3-70B | Ein leistungsstarkes, aktuelles Modell von Meta. | |
+
+**Reasoning und Kosten** laut Übersicht „KI-Modelle" in AIS.chat (neu, erfasst am 16.12.2026)
+
+| Modell | Reasoning | Kosten |
+|---|---|---|
+| Claude Sonnet 5.5 | Mittel | 8.5x |
+| Gemini 3.5 Flash Lite | ohne | 1.2x |
+| Claude Sonnet 4.6 | ohne | 13.4x |
+| Gemini 3.1 Lite | ohne | 1.2x |
+| GPT-5.5 | Mittel | 25.9x |
+| GPT-5.6-luna | Niedrig | 1x |
+| GPT-5 nano | Minimal | 0.3x |
+| Llama-3.3-70B | ohne | 2x |
+
+GPT-5.6-luna ist dort als „Standard" markiert. Worauf sich der Kostenfaktor bezieht, ist
+nicht belegt, festgehalten ist nur, dass das Standardmodell bei 1x steht.
+
+**Änderungen gegenüber dem 14.09.2026**
+
+- Weggefallen: **Mistral Nemo Instruct**, **Llama-3.1-8B**. Damit ist Mistral als Anbieter
+  nicht mehr vertreten, als einziges Open-Source-Modell bleibt Llama-3.3-70B.
+- Neu: **Gemini 3.5 Flash Lite**, **Claude Sonnet 5.5**, beide mit NEU-Badge.
+- GPT-5.6-luna trägt kein NEU-Badge mehr.
+- Beschreibungen der sechs verbliebenen Modelle: unverändert.
+- AIS.chat zeigt neu eine Übersicht „KI-Modelle" mit Reasoning-Stufe und Kostenfaktor je Modell.
+
+**Folgen für die Empfehlungen**
+
+- „Dialog & Kreatives Schreiben": Claude Sonnet 5.5 ersetzt Claude Sonnet 4.6 (Kosten 8.5x
+  gegen 13.4x, laut Beschreibung das stärkere Modell, dazu Reasoning). Es bleiben Claude
+  Sonnet 5.5, GPT-5.5 und Llama-3.3-70B.
+- „Schnell & Sparsam" verliert Llama-3.1-8B und Mistral Nemo Instruct, Gemini 3.5 Flash
+  Lite kommt hinzu. Es bleiben GPT-5 nano, GPT-5.6-luna, Gemini 3.5 Flash Lite und
+  Gemini 3.1 Lite, die vier günstigsten Modelle (0.3x bis 1.2x).
+- „Sprachen & Übersetzen" verliert Mistral Nemo Instruct, Claude Sonnet 5.5 ersetzt
+  Claude Sonnet 4.6. Es bleiben Claude Sonnet 5.5 und GPT-5.5.
+- „Mathematik & Logik" folgt jetzt der Reasoning-Spalte der Übersicht statt der FAQ:
+  GPT-5.5, Claude Sonnet 5.5 und GPT-5.6-luna (Reasoning ab Stufe Niedrig). Gemini 3.1
+  Lite fällt heraus, GPT-5 nano (Minimal) bleibt draußen, weil das Szenario umfangreiche
+  Aufgaben meint. Die AIS.chat-FAQ (abgerufen am 16.12.2026) nennt abweichend: „Ja,
+  AIS.chat bietet mit Gemini 3.1. Lite, GPT- 5.5. und GPT-5.6.-luna drei
+  Reasoning-Modelle an." Sie führt Gemini 3.1 Lite als Reasoning-Modell, die App zeigt es
+  ohne Reasoning, und Claude Sonnet 5.5 fehlt in der FAQ, die App zeigt Stufe Mittel. Wo
+  beide sich widersprechen, gilt die App, weil sie den Betrieb zeigt. Die im September
+  offene Frage zu luna ist geklärt, FAQ und App führen es mit Reasoning.
+- „Allround-Einsatz" verliert Claude Sonnet 4.6, Gemini 3.5 Flash Lite kommt hinzu. Es
+  bleiben GPT-5.6-luna, Gemini 3.5 Flash Lite, Gemini 3.1 Lite und Llama-3.3-70B, alle bis
+  2x. Claude Sonnet 5.5 (8.5x) und GPT-5.5 (25.9x) bleiben den anspruchsvollen Aufgaben
+  vorbehalten.
+- Claude Sonnet 4.6 steht damit in keinem Szenario mehr, bleibt aber in der Modellliste.
+
+---
+
+## Mitte September 2026, erfasst am 14.09.2026
 
 Acht Modelle.
 
